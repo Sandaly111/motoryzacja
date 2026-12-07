@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTOZONE | Świat motoryzacji</title>
+<meta name="description" content="Wielka encyklopedia samochodów, silników, marek i gier motoryzacyjnych.">
+
+<style>
+:root {
+ --bg:#0b0e13;
+ --panel:#151b25;
+ --text:#f4f6fa;
+ --muted:#aab3c1;
+ --red:#ff3d4f;
+ --line:#283344;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+header {
+ min-height:430px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:50px 20px;
+ background:
+ linear-gradient(90deg,#090b10dd,#090b1070),
+ url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600")
+ center/cover;
+}
+header h1 {
+ font-size:clamp(48px,9vw,95px);
+ margin:0;
+ font-weight:900;
+ letter-spacing:5px;
+}
+header h1 span {color:var(--red)}
+header p {font-size:20px;color:#ddd}
+button {
+ background:var(--red);
+ color:white;
+ border:0;
+ padding:12px 19px;
+ border-radius:9px;
+ cursor:pointer;
+ font-weight:bold;
+ transition:.2s;
+}
+button:hover {transform:scale(1.04);filter:brightness(1.15)}
+nav {
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px;
+ padding:14px;
+ background:#111722;
+ position:sticky;
+ top:0;
+ z-index:20;
+ border-bottom:1px solid var(--line);
+}
+nav a {
+ color:white;
+ text-decoration:none;
+ padding:10px 12px;
+ font-size:14px;
+}
+nav a:hover {color:var(--red)}
+.container {max-width:1200px;margin:auto;padding:25px 20px}
+section {padding:35px 0}
+h2 {
+ font-size:30px;
+ border-left:5px solid var(--red);
+ padding-left:13px;
+}
+p {line-height:1.7;color:var(--muted)}
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:20px;
+}
+.card {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:20px;
+ overflow:hidden;
+}
+.card img {
+ width:100%;
+ height:165px;
+ object-fit:cover;
+ border-radius:9px;
+}
+.card h3 {color:white}
+.tag {
+ display:inline-block;
+ padding:5px 9px;
+ border-radius:5px;
+ background:#42202a;
+ color:#ff8994;
+ font-size:12px;
+ margin:3px;
+}
+input,select {
+ background:#202a38;
+ color:white;
+ border:1px solid #39475a;
+ border-radius:8px;
+ padding:12px;
+ font-size:15px;
+ max-width:100%;
+}
+.controls {
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:15px 0;
+}
+table {width:100%;border-collapse:collapse}
+td,th {
+ padding:13px;
+ border-bottom:1px solid var(--line);
+ text-align:left;
+}
+th {color:var(--red)}
+.table-wrap {overflow-x:auto}
+.hero {
+ background:linear-gradient(120deg,#202a3b,#311b26);
+ padding:25px;
+ border-radius:15px;
+}
+.stat {
+ background:#202a38;
+ padding:15px;
+ border-radius:10px;
+}
+.stat strong {color:var(--red);font-size:25px}
+footer {
+ text-align:center;
+ background:#080a0e;
+ padding:35px;
+ color:#aab3c1;
+}
+#game {
+ width:100%;
+ max-width:650px;
+ display:block;
+ margin:auto;
+ background:#202a34;
+ border:3px solid #39475a;
+ border-radius:12px;
+}
+.game-controls {
+ display:flex;
+ justify-content:center;
+ gap:15px;
+ margin:15px;
+ flex-wrap:wrap;
+}
+.game-controls button {min-width:65px;font-size:23px}
+#gameInfo {
+ text-align:center;
+ font-size:19px;
+ font-weight:bold;
+}
+.hidden {display:none!important}
+.answer {margin:5px}
+.small {font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>AUTO<span>ZONE</span></h1>
+ <p>Wszystko o samochodach w jednym miejscu.</p>
+ <a href="#auta"><button>ODKRYJ SAMOCHODY</button></a>
+</header>
+
+<nav>
+ <a href="#auta">Samochody</a>
+ <a href="#marki">Marki</a>
+ <a href="#silniki">Silniki</a>
+ <a href="#technologia">Technologia</a>
+ <a href="#porownanie">Porównanie</a>
+ <a href="#quiz">Quiz</a>
+ <a href="#gra">GRA 🏎️</a>
+</nav>
+
+<main class="container">
+
+<section>
+ <div class="hero">
+  <h2>Witaj w AUTOZONE</h2>
+  <p>
+   Poznaj niesamowity świat motoryzacji! Odkrywaj legendarne
+   marki, poznawaj konstrukcję silników, sprawdzaj osiągi
+   samochodów i graj w naszą autorską grę samochodową.
+  </p>
+  <div class="grid">
+   <div class="stat"><strong>50+</strong><br>Lat historii motoryzacji i więcej</div>
+   <div class="stat"><strong>100+</strong><br>Znanych marek i producentów</div>
+   <div class="stat"><strong>V8</strong><br>Jedna z legendarnych konfiguracji silnika</div>
+  </div>
+ </div>
+</section>
+
+<section id="auta">
+ <h2>🚘 Encyklopedia samochodów</h2>
+ <p>Wyszukaj samochód i poznaj jego podstawowe informacje.</p>
+
+ <input id="search" placeholder="Wpisz markę lub model..." oninput="filterCars()" style="width:100%">
+
+ <div class="grid" id="carGrid">
+
+ <article class="card car" data-name="porsche 911 gt3 rs niemcy sportowe">
+  <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700" alt="Porsche 911">
+  <span class="tag">SPORTOWY</span>
+  <h3>Porsche 911 GT3 RS</h3>
+  <p>Legendarny samochód sportowy z Niemiec. Znany z precyzyjnego prowadzenia i zaawansowanej aerodynamiki.</p>
+  <p>Silnik: 4.0 bokser, 6 cylindrów</p>
+  <p>Moc: około 525 KM</p>
+ </article>
+
+ <article class="card car" data-name="lamborghini aventador włochy supersamochód">
+  <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=700" alt="Lamborghini">
+  <span class="tag">SUPERSAMOCHÓD</span>
+  <h3>Lamborghini Aventador</h3>
+  <p>Włoski supersamochód z charakterystycznym silnikiem V12 i futurystycznym wyglądem.</p>
+  <p>Silnik: 6.5 V12</p>
+  <p>Moc: około 700–780 KM zależnie od wersji</p>
+ </article>
+
+ <article class="card car" data-name="nissan gtr japonia sportowe">
+  <img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?w=700" alt="Nissan">
+  <span class="tag">SPORTOWY</span>
+  <h3>Nissan GT-R R35</h3>
+  <p>Japoński samochód sportowy słynący z napędu na cztery koła i silnika VR38DETT.</p>
+  <p>Silnik: 3.8 V6 biturbo</p>
+  <p>Moc: zależnie od wersji około 480–600 KM</p>
+ </article>
+
+ <article class="card car" data-name="mercedes amg gt niemcy sportowe">
+  <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=700" alt="Mercedes">
+  <span class="tag">LUKSUSOWY</span>
+  <h3>Mercedes-AMG GT</h3>
+  <p>Sportowy samochód niemieckiej marki Mercedes-Benz. Łączy osiągi z luksusem.</p>
+  <p>Silnik: V8 biturbo w wybranych wersjach</p>
+  <p>Moc: zależnie od generacji i wersji</p>
+ </article>
+
+ <article class="card car" data-name="bmw m3 niemcy sedan">
+  <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700" alt="BMW">
+  <span class="tag">SPORTOWY SEDAN</span>
+  <h3>BMW M3</h3>
+  <p>Sportowy sedan znany z osiągów, prowadzenia i charakterystycznego stylu BMW M.</p>
+  <p>Silnik: 3.0 R6 biturbo</p>
+  <p>Moc: zależnie od wersji</p>
+ </article>
+
+ <article class="card car" data-name="bugatti chiron francja hypercar">
+  <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=700" alt="Bugatti">
+  <span class="tag">HYPERCAR</span>
+  <h3>Bugatti Chiron</h3>
+  <p>Francuski hipersamochód z potężnym silnikiem W16 i zaawansowaną konstrukcją.</p>
+  <p>Silnik: 8.0 W16 quad-turbo</p>
+  <p>Moc: około 1500 KM</p>
+ </article>
+
+ <article class="card car" data-name="ferrari 488 włochy supersamochód">
+  <img src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=700" alt="Ferrari">
+  <span class="tag">SUPERSAMOCHÓD</span>
+  <h3>Ferrari 488</h3>
+  <p>Włoski samochód sportowy z centralnie umieszczonym silnikiem V8 biturbo.</p>
+  <p>Silnik: 3.9 V8 biturbo</p>
+  <p>Moc: około 670–720 KM</p>
+ </article>
+
+ <article class="card car" data-name="tesla model s elektryczny usa">
+  <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=700" alt="Tesla">
+  <span class="tag">ELEKTRYCZNY</span>
+  <h3>Tesla Model S</h3>
+  <p>Elektryczny samochód osobowy znany z dużego zasięgu, technologii i szybkiego przyspieszania.</p>
+  <p>Napęd: elektryczny</p>
+  <p>Moc i zasięg zależą od wersji</p>
+ </article>
+
+ </div>
+ <p id="noCars" class="hidden">Nie znaleziono samochodu.</p>
+</section>
+
+<section id="marki">
+ <h2>🌍 Najważniejsze marki samochodowe</h2>
+ <div class="grid">
+  <div class="card"><h3>🇩🇪 BMW</h3><p>Niemiecki producent znany z samochodów osobowych, sportowych i serii M.</p></div>
+  <div class="card"><h3>🇩🇪 Mercedes-Benz</h3><p>Marka kojarzona z luksusem, bezpieczeństwem i technologią.</p></div>
+  <div class="card"><h3>🇮🇹 Ferrari</h3><p>Włoska marka słynąca z supersamochodów i motorsportu.</p></div>
+  <div class="card"><h3>🇮🇹 Lamborghini</h3><p>Producent supersamochodów o wyjątkowej stylistyce.</p></div>
+  <div class="card"><h3>🇯🇵 Toyota</h3><p>Japoński producent znany z niezawodności i rozwoju napędów hybrydowych.</p></div>
+  <div class="card"><h3>🇯🇵 Honda</h3><p>Producent samochodów i motocykli, znany z silników i modeli sportowych.</p></div>
+  <div class="card"><h3>🇺🇸 Ford</h3><p>Amerykański producent z historią sięgającą początków masowej produkcji aut.</p></div>
+  <div class="card"><h3>🇫🇷 Bugatti</h3><p>Marka znana z wyjątkowo luksusowych i bardzo mocnych hipersamochodów.</p></div>
+  <div class="card"><h3>🇸🇪 Volvo</h3><p>Szwedzki producent kojarzony z bezpieczeństwem i komfortem.</p></div>
+  <div class="card"><h3>🇰🇷 Hyundai</h3><p>Południowokoreański producent samochodów osobowych i elektrycznych.</p></div>
+ </div>
+</section>
+
+<section id="silniki">
+ <h2>🔧 Jak działają silniki?</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Silnik benzynowy</h3>
+   <p>W silniku benzynowym mieszanka paliwa i powietrza jest zapalana przez świecę zapłonową. Energia spalania porusza tłoki.</p>
+  </div>
+  <div class="card">
+   <h3>Silnik Diesla</h3>
+   <p>W silniku wysokoprężnym paliwo zapala się dzięki wysokiej temperaturze sprężonego powietrza.</p>
+  </div>
+  <div class="card">
+   <h3>Silnik elektryczny</h3>
+   <p>Wykorzystuje energię elektryczną do wytwarzania ruchu obrotowego. Nie potrzebuje tradycyjnego spalania paliwa.</p>
+  </div>
+  <div class="card">
+   <h3>Silnik hybrydowy</h3>
+   <p>Łączy silnik spalinowy z elektrycznym. System zarządza wykorzystaniem obu źródeł napędu.</p>
+  </div>
+ </div>
+
+ <h2>Rodzaje silników spalinowych</h2>
+ <div class="table-wrap">
+ <table>
+  <tr><th>Typ</th><th>Charakterystyka</th></tr>
+  <tr><td>R3</td><td>Trzy cylindry w rzędzie</td></tr>
+  <tr><td>R4</td><td>Cztery cylindry w rzędzie</td></tr>
+  <tr><td>R6</td><td>Sześć cylindrów w rzędzie</td></tr>
+  <tr><td>V6</td><td>Sześć cylindrów w układzie V</td></tr>
+  <tr><td>V8</td><td>Osiem cylindrów w układzie V</td></tr>
+  <tr><td>V10</td><td>Dziesięć cylindrów w układzie V</td></tr>
+  <tr><td>V12</td><td>Dwanaście cylindrów w układzie V</td></tr>
+  <tr><td>W16</td><td>Szesnaście cylindrów w układzie W</td></tr>
+ </table>
+ </div>
+
+ <h2>Co to jest turbo?</h2>
+ <p>
+ Turbosprężarka wykorzystuje energię spalin do napędzania turbiny,
+ która spręża powietrze dostarczane do silnika.
+ Dzięki temu silnik może uzyskać większą moc z określonej pojemności.
+ </p>
+</section>
+
+<section id="technologia">
+ <h2>⚙️ Technologia samochodowa</h2>
+ <div class="grid">
+  <div class="card"><h3>AWD / 4x4</h3><p>Napęd na cztery koła. Moment obrotowy może być przekazywany na obie osie.</p></div>
+  <div class="card"><h3>FWD</h3><p>Napęd na przednią oś. Często stosowany w samochodach miejskich i kompaktowych.</p></div>
+  <div class="card"><h3>RWD</h3><p>Napęd na tylną oś. Popularny w wielu samochodach sportowych.</p></div>
+  <div class="card"><h3>ABS</h3><p>System zapobiegający blokowaniu kół podczas hamowania.</p></div>
+  <div class="card"><h3>ESP</h3><p>Elektroniczny system stabilizacji toru jazdy.</p></div>
+  <div class="card"><h3>Automatyczna skrzynia</h3><p>Przekładnia, która samodzielnie dobiera przełożenia.</p></div>
+  <div class="card"><h3>Manualna skrzynia</h3><p>Kierowca wybiera przełożenia za pomocą dźwigni i sprzęgła.</p></div>
+  <div class="card"><h3>Aerodynamika</h3><p>Projektowanie kształtu auta w celu kontrolowania oporu powietrza i siły docisku.</p></div>
+ </div>
+</section>
+
+<section id="porownanie">
+ <h2>⚖️ Porównywarka samochodów</h2>
+ <p>Wybierz dwa samochody i sprawdź ich podstawowe dane.</p>
+ <div class="card">
+  <div class="controls">
+   <select id="car1">
+    <option value="porsche">Porsche 911 GT3 RS</option>
+    <option value="lamborghini">Lamborghini Aventador</option>
+    <option value="nissan">Nissan GT-R R35</option>
+    <option value="bmw">BMW M3</option>
+    <option value="bugatti">Bugatti Chiron</option>
+    <option value="ferrari">Ferrari 488</option>
+   </select>
+   <select id="car2">
+    <option value="lamborghini">Lamborghini Aventador</option>
+    <option value="porsche">Porsche 911 GT3 RS</option>
+    <option value="nissan">Nissan GT-R R35</option>
+    <option value="bmw">BMW M3</option>
+    <option value="bugatti">Bugatti Chiron</option>
+    <option value="ferrari">Ferrari 488</option>
+   </select>
+  </div>
+  <button onclick="compare()">PORÓWNAJ</button>
+  <div id="compareResult"></div>
+ </div>
+</section>
+
+<section id="quiz">
+ <h2>🧠 Quiz motoryzacyjny</h2>
+ <div class="card">
+  <h3 id="question">Pytanie</h3>
+  <div id="answers"></div>
+  <p id="quizResult"></p>
+  <p id="quizScore">Punkty: 0</p>
+  <button onclick="nextQuestion()">NASTĘPNE PYTANIE</button>
+ </div>
+</section>
+
+<section id="gra">
+ <h2>🎮 AUTOZONE RACING – Mini gra</h2>
+ <div class="hero">
+  <h3>🏎️ Zostań mistrzem toru!</h3>
+  <p>
+   Steruj samochodem, omijaj pachołki i zdobywaj punkty.
+   To prosta zręcznościowa gra arcade.
+  </p>
+  <p><b>Sterowanie:</b> strzałki ← → lub A / D.
+  Na telefonie używaj przycisków pod grą.</p>
+  <p>Unikaj przeszkód. Zbieraj gwiazdki!</p>
+ </div>
+
+ <div id="gameInfo">
+  Wynik: <span id="score">0</span> |
+  Rekord: <span id="best">0</span>
+ </div>
+
+ <canvas id="game" width="600" height="700"></canvas>
+
+ <div class="game-controls">
+  <button id="left">⬅️</button>
+  <button onclick="startGame()">▶ START</button>
+  <button id="right">➡️</button>
+ </div>
+ <p id="gameMessage" style="text-align:center">
+  Kliknij START, aby rozpocząć!
+ </p>
+</section>
+
+<section>
+ <h2>🏆 Motoryzacyjne ciekawostki</h2>
+ <div class="grid">
+  <div class="card"><h3>Wankel</h3><p>Silnik rotacyjny wykorzystuje wirujący element zamiast tradycyjnych tłoków.</p></div>
+  <div class="card"><h3>ABS</h3><p>ABS pomaga zachować możliwość kierowania podczas mocnego hamowania.</p></div>
+  <div class="card"><h3>Carbon</h3><p>Włókno węglowe jest wykorzystywane do produkcji lekkich i wytrzymałych elementów.</p></div>
+  <div class="card"><h3>Hybrydy</h3><p>Niektóre samochody hybrydowe potrafią poruszać się wyłącznie na napędzie elektrycznym w określonych warunkach.</p></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <h2>AUTOZONE 🏎️</h2>
+ <p>Świat samochodów w jednym miejscu.</p>
+ <p>Encyklopedia • Technologia • Gry</p>
+ <p>© 2026 AUTOZONE</p>
+</footer>
+
+<script>
+
+// WYSZUKIWARKA
+function filterCars() {
+ const q=document.getElementById("search").value.toLowerCase();
+ let count=0;
+ document.querySelectorAll(".car").forEach(car=>{
+  const show=car.dataset.name.includes(q);
+  car.classList.toggle("hidden",!show);
+  if(show) count++;
+ });
+ document.getElementById("noCars").classList.toggle("hidden",count!==0);
+}
+
+// PORÓWNYWARKA
+const cars={
+ porsche:{name:"Porsche 911 GT3 RS",power:525,engine:"4.0 Boxer",drive:"RWD"},
+ lamborghini:{name:"Lamborghini Aventador",power:770,engine:"6.5 V12",drive:"AWD"},
+ nissan:{name:"Nissan GT-R R35",power:600,engine:"3.8 V6 biturbo",drive:"AWD"},
+ bmw:{name:"BMW M3",power:530,engine:"3.0 R6 biturbo",drive:"RWD / AWD"},
+ bugatti:{name:"Bugatti Chiron",power:1500,engine:"8.0 W16",drive:"AWD"},
+ ferrari:{name:"Ferrari 488",power:670,engine:"3.9 V8 biturbo",drive:"RWD"}
+};
+
+function compare(){
+ const a=cars[document.getElementById("car1").value];
+ const b=cars[document.getElementById("car2").value];
+
+ document.getElementById("compareResult").innerHTML=`
+ <div class="table-wrap">
+ <table>
+ <tr><th>Parametr</th><th>${a.name}</th><th>${b.name}</th></tr>
+ <tr><td>Moc</td><td>${a.power} KM</td><td>${b.power} KM</td></tr>
+ <tr><td>Silnik</td><td>${a.engine}</td><td>${b.engine}</td></tr>
+ <tr><td>Napęd</td><td>${a.drive}</td><td>${b.drive}</td></tr>
+ </table></div>`;
+}
+
+// QUIZ
+const questions=[
+ {q:"Która marka produkuje model 911?",a:["BMW","Porsche","Toyota"],correct:1},
+ {q:"Ile cylindrów ma silnik V8?",a:["4","6","8"],correct:2},
+ {q:"Co oznacza AWD?",a:["Napęd na cztery koła","Napęd na przód","Napęd elektryczny"],correct:0},
+ {q:"Która marka pochodzi z Włoch?",a:["Ferrari","Ford","Volvo"],correct:0},
+ {q:"Co robi turbosprężarka?",a:["Spręża powietrze","Chłodzi opony","Ładuje akumulator"],correct:0},
+ {q:"Jaki rodzaj napędu ma Tesla Model S?",a:["Diesel","Elektryczny","Wankel"],correct:1},
+ {q:"Co oznacza ABS?",a:["System audio","System przeciwblokujący hamulce","Rodzaj silnika"],correct:1}
+];
+
+let qi=0,scoreQuiz=0,answered=false;
+
+function showQuestion(){
+ const q=questions[qi];
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("quizResult").textContent="";
+ answered=false;
+ q.a.forEach((answer,i)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=answer;
+  btn.onclick=()=>checkAnswer(i);
+  document.getElementById("answers").appendChild(btn);
+ });
+}
+function checkAnswer(i){
+ if(answered)return;
+ answered=true;
+ if(i===questions[qi].correct){
+  scoreQuiz++;
+  document.getElementById("quizResult").textContent="✅ Dobra odpowiedź!";
+ } else {
+  document.getElementById("quizResult").textContent="❌ Niestety! Poprawna odpowiedź: "+questions[qi].a[questions[qi].correct];
+ }
+ document.getElementById("quizScore").textContent="Punkty: "+scoreQuiz;
+}
+function nextQuestion(){
+ qi++;
+ if(qi>=questions.length){
+  alert("Koniec quizu! Twój wynik: "+scoreQuiz+"/"+questions.length);
+  qi=0;scoreQuiz=0;
+  document.getElementById("quizScore").textContent="Punkty: 0";
+ }
+ showQuestion();
+}
+showQuestion();
+
+// GRA SAMOCHODOWA
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+let player={x:275,y:575,w:48,h:78};
+let obstacles=[];
+let stars=[];
+let score=0;
+let running=false;
+let animation=null;
+let speed=4;
+let keys={};
+let frame=0;
+let best=Number(localStorage.getItem("autoBest")||0);
+
+document.getElementById("best").textContent=best;
+
+function drawRoad(){
+ ctx.fillStyle="#333b43";
+ ctx.fillRect(0,0,600,700);
+
+ ctx.fillStyle="#242b33";
+ ctx.fillRect(45,0,510,700);
+
+ ctx.fillStyle="#f1e7d0";
+ ctx.fillRect(45,0,5,700);
+ ctx.fillRect(550,0,5,700);
+
+ for(let y=-60;y<700;y+=100){
+  ctx.fillStyle="white";
+  ctx.fillRect(195,y+(frame%100),7,45);
+  ctx.fillRect(395,y+(frame%100),7,45);
+ }
+}
+
+function drawCar(x,y,color){
+ ctx.fillStyle=color;
+ ctx.fillRect(x,y+12,48,58);
+
+ ctx.fillStyle="#151e29";
+ ctx.fillRect(x+7,y+20,34,18);
+
+ ctx.fillStyle="#90d5ed";
+ ctx.fillRect(x+9,y+22,30,13);
+
+ ctx.fillStyle="#121212";
+ ctx.fillRect(x-4,y+18,7,17);
+ ctx.fillRect(x+45,y+18,7,17);
+ ctx.fillRect(x-4,y+48,7,17);
+ ctx.fillRect(x+45,y+48,7,17);
+
+ ctx.fillStyle="#ffe5a0";
+ ctx.fillRect(x+5,y+65,10,5);
+ ctx.fillRect(x+33,y+65,10,5);
+}
+
+function drawObstacle(o){
+ ctx.fillStyle="#ff8c35";
+ ctx.fillRect(o.x,o.y,35,40);
+ ctx.fillStyle="white";
+ ctx.fillRect(o.x,o.y+15,35,7);
+}
+
+function drawStar(s){
+ ctx.font="30px Arial";
+ ctx.fillText("⭐",s.x,s.y);
+}
+
+function collision(a,b){
+ return a.x<b.x+b.w && a.x+a.w>b.x &&
+ a.y<b.y+b.h && a.y+a.h>b.y;
+}
+
+function endGame(){
+ running=false;
+ cancelAnimationFrame(animation);
+ document.getElementById("gameMessage").textContent=
+ "💥 Koniec gry! Wynik: "+score+". Kliknij START, aby zagrać ponownie.";
+ if(score>best){
+  best=score;
+  localStorage.setItem("autoBest",best);
+  document.getElementById("best").textContent=best;
+ }
+}
+
+function gameLoop(){
+ if(!running)return;
+
+ frame+=speed;
+
+ drawRoad();
+
+ if(keys.ArrowLeft||keys.a||keys.A)player.x-=6;
+ if(keys.ArrowRight||keys.d||keys.D)player.x+=6;
+
+ player.x=Math.max(55,Math.min(497,player.x));
+
+ if(Math.random()<0.025){
+  obstacles.push({
+   x:65+Math.random()*450,
+   y:-50,w:35,h:40
+  });
+ }
+
+ if(Math.random()<0.014){
+  stars.push({x:75+Math.random()*440,y:-30});
+ }
+
+ obstacles.forEach(o=>{
+  o.y+=speed;
+  drawObstacle(o);
+  if(collision(player,{x:o.x,y:o.y,w:o.w,h:o.h})){
+   endGame();
+  }
+ });
+
+ stars.forEach(s=>{
+  s.y+=speed;
+  drawStar(s);
+  if(collision(player,{x:s.x,y:s.y,w:30,h:30})){
+   s.collected=true;
+   score+=10;
+  }
+ });
+
+ obstacles=obstacles.filter(o=>o.y<750);
+ stars=stars.filter(s=>s.y<750&&!s.collected);
+
+ if(frame%500===0)speed=Math.min(speed+0.4,9);
+
+ drawCar(player.x,player.y,"#e63345");
+
+ document.getElementById("score").textContent=score;
+
+ animation=requestAnimationFrame(gameLoop);
+}
+
+function startGame(){
+ if(running)return;
+
+ cancelAnimationFrame(animation);
+ player.x=275;
+ obstacles=[];
+ stars=[];
+ score=0;
+ speed=4;
+ frame=0;
+ running=true;
+ document.getElementById("gameMessage").textContent="🏎️ Powodzenia!";
+ gameLoop();
+}
+
+document.addEventListener("keydown",e=>{
+ if(["ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();
+ keys[e.key]=true;
+});
+document.addEventListener("keyup",e=>keys[e.key]=false);
+
+function holdButton(id,key){
+ const btn=document.getElementById(id);
+ btn.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  keys[key]=true;
+ });
+ ["pointerup","pointerleave","pointercancel"].forEach(event=>{
+  btn.addEventListener(event,()=>keys[key]=false);
+ });
+}
+holdButton("left","ArrowLeft");
+holdButton("right","ArrowRight");
+
+drawRoad();
+drawCar(player.x,player.y,"#e63345");
+
+</script>
+</body>
+</html>
